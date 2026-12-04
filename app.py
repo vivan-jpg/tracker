@@ -49,7 +49,8 @@ def fetch_views(token: str, links):
             "addParentData": False,
         }
     )
-    items = client.dataset(run["defaultDatasetId"]).list_items().items
+    dataset_id = run["defaultDatasetId"] if isinstance(run, dict) else run.default_dataset_id
+    items = client.dataset(dataset_id).list_items().items
     by_code = {str(i.get("shortCode")): i for i in items if i.get("shortCode")}
 
     rows = []
