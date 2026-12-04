@@ -47,8 +47,7 @@ def fetch_views(token: str, links):
             "resultsType": "posts",
             "resultsLimit": 1,
             "addParentData": False,
-        },
-        timeout_secs=240,
+        }
     )
     items = client.dataset(run["defaultDatasetId"]).list_items().items
     by_code = {str(i.get("shortCode")): i for i in items if i.get("shortCode")}
